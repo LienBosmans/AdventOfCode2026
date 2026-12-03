@@ -1,6 +1,5 @@
 # Advent of Code 2026
-
-See [Advent of Code website](https://adventofcode.com/2026/) for puzzle descriptions.
+Solving Advent of Code puzzles with SQL (DuckDB - Python API). See [Advent of Code website](https://adventofcode.com/2026/) for puzzle descriptions.
 
 ## Day 01: Dusty Shed
 
