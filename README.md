@@ -6,3 +6,4 @@ Solutions with DuckDB SQL:
 
 -   [Day 01: Dusty Shed](/Day01/day01.py)
 -   [Day 02: Fulminating Farmland](/Day02/day02.py)
+-   [Day 03: Foggy Forest](/Day03/day03.py)
