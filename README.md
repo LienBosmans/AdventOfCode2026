@@ -3,11 +3,12 @@ Solving Advent of Code puzzles with SQL (DuckDB - Python API). See [Advent of Co
 
 ## Day 01: Dusty Shed
 
-SQL is very good at counting stuff. It's also good at sorting stuff and filtering the results. (*That is, once you figure out if you need to top or limit the results*). If you cannot solve this puzzle... you should learn some basic SQL and try again.
+SQL is very good at counting stuff. It's also good at sorting stuff and filtering the results. (*That is, once you figure out if you need to top or limit.*). If you cannot solve this puzzle... you should learn some basic SQL and try again.
 
 -   Difficulty rating:  0/5
--   Used functions:  `count`, `product`
--   Recursive SQL:  NO
+-   Functions used:  `count`, `product`
+-   Joins used: -
+-   Recursive CTEs:  0
 -   Solution:  [day01.py](/Day01/day01.py)
 
 
@@ -16,16 +17,33 @@ SQL is very good at counting stuff. It's also good at sorting stuff and filterin
 This puzzle gave me the nagging feeling that I should be using modular functions... but I chose to ignore it and made a little lookup table for distances between colors instead. (*Finding the previous color is easy with some lagging after all.*) Part 2 can be solved by multiplying counts by 6 and doing some argmaxxing to jump between colors, no path finding required.
 
 -   Difficulty rating:  1/5
--   Used functions:  `arg_max`, `count`, `generate_series`, `ifnull`, `lag`, `max`, `string_split`, `sum`, `unlist`, `unnest`
--   Recursive SQL:  NO
+-   Functions used:  `arg_max`, `count`, `generate_series`, `ifnull`, `lag`, `max`, `string_split`, `sum`, `unlist`, `unnest`
+-   Joins used: `inner`
+-   Recursive CTEs:  0
 -   Solution:  [day02.py](/Day02/day02.py)
 
 
 ## Day 03: Foggy Forest
 
-Today is about squares and where to find them. First, create a table containing the coordinates of all the trees. Then join it with itself a couple times until you have 4 corners that make a shape with 4 equal length sides (*no rectangles allowed*) and 2 equal length diagonals (*also no rhombuses allowed*). The difficulty of measuring distance depends on the part but doesn't go beyond Pythagoras level. Make sure you get rid of duplicates before you do the final count.
+Day 3 is all about squares and where to find them. First, create a table containing the coordinates of all the trees. Then join it with itself a couple times until you have 4 corners that make a shape with 4 equal length sides (*no rectangles allowed*) and 2 equal length diagonals (*also no rhombuses allowed*). The difficulty of measuring distance depends on the part but doesn't go beyond Pythagoras level. Make sure you get rid of duplicates before you do the final count.
 
 -   Difficulty rating:  1/5
--   Used functions:  `apply (lambda)`, `count`, `row_number`, `string_split`, `unnest`
--   Recursive SQL:  NO
+-   Functions used:  `apply (lambda)`, `count`, `row_number`, `string_split`, `unnest`
+-   Joins used: `inner`
+-   Recursive CTEs:  0
 -   Solution:  [day03.py](/Day03/day03.py)
+
+
+## Day 4: Perilous Pier
+
+If you don't succeed at first (*I tried to use a lookup table*), then try, try, try (*, try, try, try, ...*) again until you get recursion right.
+
+Part 1 is solved by cutting the barcodes into individual color stripes and assigning each color to an increasing number of "modulo groups", like dealing cards to a growing group of players. If any player has more than 1 color in their hand (*wildcards don't count as color, obviously*), a player is added and the cards are dealt again. This works fine because the barcodes have at most 8 characters. So, you need at most 8 rounds of recursion before each instruction/player figures out their assigned color.
+
+Part 2 doesn't have short barcodes. Part 2 has one gigantic barcode and it turns out the game does not scale to that many players. New card game! This time there are at most 6 players, one for each color. A player's hand consists of all the positions in the barcode that match their color. Every round a new modulo is applied to their hand. Modulo 1 turns a whole hand into zeros, module 2 turns it into zeros and ones, ... The game is over when all colors have a distinct set of positions in their hand. (*You could build the printer instructions from those positions but, as a mathematician, I'm content knowing a problem can be solved without seeing an actual solution.*)
+
+-   Difficulty rating:  3/5
+-   Functions used:  `apply (lambda)`, `flatten`, `generate_series`, `len`, `list`, `list_distinct`, `list_filter (lambda)`, `list_max`, `list_unique`, `max`, `row_number`, `string_agg`, `string_split`, `sum`, `unnest`
+-   Joins used: `inner`
+-   Recursive CTEs:  2
+-   Solution:  [day04.py](/Day04/day04.py)
