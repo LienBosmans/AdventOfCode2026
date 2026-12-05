@@ -17,7 +17,7 @@ SQL is very good at counting stuff. It's also good at sorting stuff and filterin
 This puzzle gave me the nagging feeling that I should be using modular functions... but I chose to ignore it and made a little lookup table for distances between colors instead. (*Finding the previous color is easy with some lagging after all.*) Part 2 can be solved by multiplying counts by 6 and doing some argmaxxing to jump between colors, no path finding required.
 
 -   Difficulty rating:  1/5
--   Functions used:  `arg_max`, `count`, `generate_series`, `ifnull`, `lag`, `max`, `string_split`, `sum`, `unlist`, `unnest`
+-   Functions used:  `arg_max`, `count`, `generate_series`, `ifnull`, `lag`, `max`, `string_split`, `sum`, `unnest`
 -   Joins used: `inner`
 -   Recursive CTEs:  0
 -   Solution:  [day02.py](/Day02/day02.py)
@@ -34,7 +34,7 @@ Day 3 is all about squares and where to find them. First, create a table contain
 -   Solution:  [day03.py](/Day03/day03.py)
 
 
-## Day 4: Perilous Pier
+## Day 04: Perilous Pier
 
 If you don't succeed at first (*I started with a lookup table*), then try, try, try (*, try, try, try, try, try, try*) again until you get recursion right.
 
@@ -47,3 +47,14 @@ Part 2 doesn't have short barcodes. Part 2 has one gigantic barcode and it turns
 -   Joins used: `inner`
 -   Recursive CTEs:  2
 -   Solution:  [day04.py](/Day04/day04.py)
+
+
+## Day 05: Rhythmic Factory
+
+The ingredients on the 5th day are string manipulation and basic math, with a recipe straightforward enough to avoid any puzzled feelings. To avoid infinite loops and memory issues in part 2, just make sure that you don't reprocess numbers already discovered in an earlier recursion. (*Very easy once you discover [how to access the union table](https://duckdb.org/docs/2.0/sql/query_syntax/with#accessing-the-union-table-with-recurring) in the DuckDB documentation.*)
+
+-   Difficulty rating:  2/5
+-   Functions used:  `contains`, `len`, `list_slice`, `replace`, `row_number`, `string_split`, `sum`, `to_base`, `try_cast`, `unnest`
+-   Joins used: `inner`
+-   Recursive CTEs:  2
+-   Solution:  [day05.py](/Day05/day05.py)
