@@ -16,8 +16,8 @@ input = duckdb.read_csv(
 lookup_sql = """--sql
     with rainbow as (
         select
-            unlist(['r','o','y','g','b','v']) as color,
-            unlist([1,2,3,4,5,6]) as position
+            unnest(['r','o','y','g','b','v']) as color,
+            unnest([1,2,3,4,5,6]) as position
     ),
     lookup as (
         select
