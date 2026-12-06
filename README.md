@@ -58,3 +58,15 @@ The ingredients on the 5th day are string manipulation and basic math, with a re
 -   Joins used: `inner`
 -   Recursive CTEs:  2
 -   Solution:  [day05.py](/Day05/day05.py)
+
+## Day 06: Obscured Airfield
+
+The first part of day 6 is easy enough. Start by creating an overview of all the lights and their direct neighbors. Filter that list down to the lights living on the outskirts, only having 2 or 3 neighbors. Now move from the outskirts to the center of the grid, one recursion step at a time. The last light you hit is positioned right in the middle.
+
+For the second part I decided to just assign each light a coordinate in a random grid and then figure out how to rotate and translate that grid later. Use a recursive CTE to assign coordinates to the "top" row of lights: start in a random (*but deterministicly random*) corner, go to a random (*again, deterministicly random*) neighbor of that corner and keep moving to the next edgy neighbor until you hit a corner. Then, use another recursive CTE to assign coordinates to the rest of the lights: start in the top row and keep moving to neighbors you didn't visit yet (*so down*). Awesome, you have a grid! Now take an hour to realize that you can flip a square, resulting in 8 possible orientations not just 4. Try for each option if lights 1-2-3 can be moved to their desired location with a simple translation. Pick the orientation for which that works out. Flip and rotate light 2026 in the same way and apply the translation. You done!
+
+-   Difficulty rating:  2/5
+-   Functions used:  `arg_max`, `flatten`, `list`, `list_distinct`, `list_filter (lambda)`, `list_unique`, `max`, `string_split`, `unnest`
+-   Joins used:  `inner`, `left`
+-   Recursive CTEs:  3
+-   Solution:  [day06.py](/Day06/day06.py)
