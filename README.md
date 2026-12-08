@@ -70,3 +70,13 @@ For the second part I decided to just assign each light a coordinate in a random
 -   Joins used:  `inner`, `left`
 -   Recursive CTEs:  3
 -   Solution:  [day06.py](/Day06/day06.py)
+
+## Day 07: Obscured Airfield
+
+Part 1 is easy. Part 2 solution is postponed until further notice.
+
+-   Difficulty rating:  5/5
+-   Functions used (so far):  `array_to_string`, `left`, `string_split`
+-   Joins used (so far):  `inner`
+-   Recursive CTEs (so far):  2
+-   Solution (part 1):  [day07.py](/Day07/day0.py)
