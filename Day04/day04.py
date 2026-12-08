@@ -20,7 +20,7 @@ sql_part1 = """--sql
             1 as depth,
             barcode,
             [list_unique( list_filter( string_split(barcode, ''), lambda x : x != '?'))] as distinct_colors,
-            null as cost
+            null::int as cost
         from 
             input
         union all
